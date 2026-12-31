@@ -68,7 +68,8 @@ export default function ShopClient({ products, categories, ratings }) {
     };
     r = [...r].sort(sorters[f.sort] || sorters.new);
     // in-stock first
-    return r.sort((a, b) => (totalStock(b.sizes) > 0) - (totalStock(a.sizes) > 0));
+    const score = (p) => (totalStock(p.sizes) > 0 ? 2 : 0) + (p.images?.length ? 1 : 0);
+    return r.sort((a, b) => score(b) - score(a));
   }, [products, sp]); // eslint-disable-line
 
   const title = f.q ? `Results for “${f.q}”` : f.tag ? TAGS[f.tag] : categories.find((c) => c.slug === f.category)?.name || 'Shop All';
