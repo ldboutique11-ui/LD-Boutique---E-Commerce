@@ -18,7 +18,7 @@ export default function AdminLogin() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-cream px-4">
       <form onSubmit={submit} className="w-full max-w-sm rounded-2xl border border-line bg-white p-8 shadow-sm">
-        <p className="text-center font-serif text-3xl font-semibold text-brand">LD Boutique</p>
+        <img src="/logo-dark.jpg" alt="LD Boutique" className="mx-auto mb-2 h-24 w-auto rounded-lg" />
         <p className="mb-6 text-center text-xs uppercase tracking-[0.25em] text-muted">Admin login</p>
         <label className="label">Admin ID</label>
         <input value={u} onChange={(e) => setU(e.target.value)} className="input mb-4" autoComplete="username" required />

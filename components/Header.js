@@ -36,9 +36,8 @@ export default function Header({ categories = [] }) {
         <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
-        <Link href="/" className="flex flex-col leading-none">
-          <span className="font-serif text-[28px] font-semibold tracking-[0.08em] text-brand md:text-[32px]">LD Boutique</span>
-          <span className="hidden text-[10px] uppercase tracking-[0.35em] text-muted md:block">Vadodara · Since day one</span>
+        <Link href="/" className="shrink-0" aria-label="LD Boutique home">
+          <img src="/logo.png" alt="LD Boutique" className="h-11 w-auto md:h-14" />
         </Link>
         <nav className="ml-8 hidden items-center gap-6 text-[14px] md:flex">
           <Link href="/shop?tag=new" className="hover:text-brand">New Arrivals</Link>

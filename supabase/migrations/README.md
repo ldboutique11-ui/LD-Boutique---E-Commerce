@@ -1,0 +1,1 @@
+001_schema.sql documents the database. The live database was created from it in 3 parts (tables, helpers + public API, admin API) on 31 Dec 2026, with small fixes (aliased customer update, no duplicate "confirmed" history entry, empty discount/shipping treated as 0).

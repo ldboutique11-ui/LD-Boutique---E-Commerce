@@ -23,7 +23,7 @@ function Invoice() {
       <div className="mx-auto max-w-[800px] bg-white p-10 shadow print:shadow-none">
         <div className="flex items-start justify-between border-b-2 border-brand pb-5">
           <div>
-            <p className="font-serif text-4xl font-semibold text-brand">LD Boutique</p>
+            <img src="/logo.png" alt="LD Boutique" className="h-16 w-auto" />
             <p className="mt-2 text-xs leading-relaxed text-muted">{STORE.addressLines.join(', ')}<br />+91 {STORE.phone} · {STORE.email}{info.gstin ? <><br />GSTIN: {info.gstin}</> : null}</p>
           </div>
           <div className="text-right">

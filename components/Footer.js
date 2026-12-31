@@ -7,7 +7,7 @@ export default function Footer({ categories = [] }) {
     <footer className="mt-20 bg-ink text-[#d9d1c9]">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-4">
         <div>
-          <p className="font-serif text-3xl text-white">LD Boutique</p>
+          <img src="/logo.png" alt="LD Boutique" className="h-16 w-auto" />
           <p className="mt-3 text-sm leading-relaxed">{STORE.tagline}. Kurtis, kurta sets, dresses, tops and Indo-western styles – handpicked in Vadodara.</p>
           <div className="mt-5 flex gap-3">
             <a href={STORE.instagramUrl} target="_blank" rel="noreferrer" className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 hover:bg-white/10"><InstagramIcon size={18} /></a>

@@ -44,8 +44,8 @@ export default function AdminLayout({ children }) {
     <div className="min-h-screen bg-[#F7F4F0]">
       <aside className={`fixed inset-y-0 left-0 z-40 w-64 transform border-r border-line bg-white transition md:translate-x-0 ${menu ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="border-b border-line px-5 py-5">
-          <p className="font-serif text-2xl font-semibold text-brand">LD Boutique</p>
-          <p className="text-[11px] uppercase tracking-[0.25em] text-muted">Admin panel</p>
+          <img src="/logo.png" alt="LD Boutique" className="h-12 w-auto" />
+          <p className="mt-1 text-[11px] uppercase tracking-[0.25em] text-muted">Admin panel</p>
         </div>
         <nav className="space-y-0.5 p-3">
           {NAV.map((n) => (
