@@ -46,6 +46,10 @@ export default function Dashboard() {
         <DateFilter value={range} onChange={setRange} />
       </PageHead>
 
+      <Link href="/admin/settings" className="mb-5 flex items-center justify-between rounded-xl border border-line bg-white px-5 py-3 text-sm hover:border-brand">
+        <span>⚙ <b>Settings & Integrations</b> – connect Gmail, OpenAI (ChatGPT) and WhatsApp Business, manage categories and password</span><span className="text-brand">Open →</span>
+      </Link>
+
       {d.pending.length > 0 && (
         <Link href="/admin/orders?status=pending" className="mb-5 flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50 px-5 py-3 text-sm text-amber-800">
           <span><b>{d.pending.length}</b> online order{d.pending.length > 1 ? 's' : ''} waiting to be booked</span><span>Review →</span>

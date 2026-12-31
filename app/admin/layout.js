@@ -42,27 +42,32 @@ export default function AdminLayout({ children }) {
 
   return (
     <div className="min-h-screen bg-[#F7F4F0]">
-      <aside className={`fixed inset-y-0 left-0 z-40 w-64 transform border-r border-line bg-white transition md:translate-x-0 ${menu ? 'translate-x-0' : '-translate-x-full'}`}>
+      <aside className={`fixed inset-y-0 left-0 z-40 flex w-64 transform flex-col border-r border-line bg-white transition md:translate-x-0 ${menu ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="border-b border-line px-5 py-5">
           <img src="/logo.png" alt="LD Boutique" className="h-12 w-auto" />
           <p className="mt-1 text-[11px] uppercase tracking-[0.25em] text-muted">Admin panel</p>
         </div>
-        <nav className="space-y-0.5 p-3">
+        <nav className="flex-1 space-y-0.5 overflow-y-auto p-3">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} onClick={() => setMenu(false)} className={`flex items-center gap-3 rounded-md px-3 py-2 text-[14px] ${active(n.href) ? 'bg-brand text-white' : 'text-ink hover:bg-cream'}`}>
               <span className="w-4 text-center">{n.icon}</span>{n.label}
             </Link>
           ))}
         </nav>
-        <div className="absolute bottom-0 w-full border-t border-line p-3">
+        <div className="shrink-0 border-t border-line p-3">
           <Link href="/" target="_blank" className="block rounded-md px-3 py-2 text-sm hover:bg-cream">View website ↗</Link>
           <button onClick={logout} className="w-full rounded-md px-3 py-2 text-left text-sm text-red-700 hover:bg-red-50">Logout</button>
         </div>
       </aside>
       {menu && <div className="fixed inset-0 z-30 bg-black/30 md:hidden" onClick={() => setMenu(false)} />}
       <div className="md:pl-64">
-        <div className="sticky top-0 z-20 flex items-center gap-3 border-b border-line bg-white/90 px-4 py-3 backdrop-blur md:hidden">
-          <button onClick={() => setMenu(true)} className="text-xl">☰</button><span className="font-serif text-xl text-brand">LD Admin</span>
+        <div className="sticky top-0 z-20 flex items-center gap-3 border-b border-line bg-white/90 px-4 py-3 backdrop-blur md:px-8">
+          <button onClick={() => setMenu(true)} className="text-xl md:hidden" aria-label="Menu">☰</button>
+          <span className="font-serif text-xl text-brand md:hidden">LD Admin</span>
+          <div className="ml-auto flex items-center gap-2">
+            <Link href="/admin/orders/import" className="a-btn-ghost hidden sm:inline-flex">✆ WhatsApp import</Link>
+            <Link href="/admin/settings" className={`a-btn ${path === '/admin/settings' ? 'bg-brand-dark' : ''}`}>⚙ Settings & Integrations</Link>
+          </div>
         </div>
         <div className="mx-auto max-w-7xl p-4 md:p-8">{children}</div>
       </div>
