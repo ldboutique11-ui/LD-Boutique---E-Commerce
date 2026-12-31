@@ -39,10 +39,10 @@ export default function Header({ categories = [] }) {
         <Link href="/" className="shrink-0" aria-label="LD Boutique home">
           <img src="/logo.png" alt="LD Boutique" className="h-11 w-auto md:h-14" />
         </Link>
-        <nav className="ml-8 hidden items-center gap-6 text-[14px] md:flex">
+        <nav className="ml-6 hidden items-center gap-5 whitespace-nowrap text-[14px] md:flex">
           <Link href="/shop?tag=new" className="hover:text-brand">New Arrivals</Link>
-          {categories.slice(0, 4).map((c) => (
-            <Link key={c.id} href={`/shop?category=${c.slug}`} className="hover:text-brand">{c.name}</Link>
+          {categories.slice(0, 4).map((c, i) => (
+            <Link key={c.id} className={`hover:text-brand ${i > 1 ? 'hidden xl:inline' : ''}`} href={`/shop?category=${c.slug}`}>{c.name}</Link>
           ))}
           <Link href="/contact" className="hover:text-brand">Contact</Link>
         </nav>

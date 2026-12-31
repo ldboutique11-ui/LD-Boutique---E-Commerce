@@ -28,10 +28,10 @@ export default function Gallery({ images, video, name }) {
         </div>
       )}
       <div className="relative flex-1 overflow-hidden rounded-xl bg-[#EDEBE8]">
-        <div className="aspect-[3/4] w-full">
+        <div className="flex h-[78vh] max-h-[820px] min-h-[420px] w-full items-center justify-center">
           {!cur && <ProductImage alt={name} />}
           {cur?.type === 'img' && (
-            <button onClick={() => setZoom(true)} className="h-full w-full cursor-zoom-in"><ProductImage src={cur.src} alt={name} fit="contain" /></button>
+            <button onClick={() => setZoom(true)} className="block h-full w-full cursor-zoom-in"><ProductImage src={cur.src} alt={name} fit="contain" /></button>
           )}
           {cur?.type === 'video' && (
             <video key={cur.src} src={cur.src} controls autoPlay muted loop playsInline className="h-full w-full bg-black object-contain" />
